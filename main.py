@@ -130,6 +130,9 @@ def ask_user_word(word, rez_list):
         game_wonder_field_rezult_out(word, rez_list, index_search)
 
 
+def show_range_selection_buttons():
+    pass 
+
 if __name__ == "__main__":
     word = "Developer"
     word = word.upper()
