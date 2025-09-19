@@ -131,7 +131,23 @@ def ask_user_word(word, rez_list):
 
 
 def show_range_selection_buttons():
-    pass 
+    while True:
+        print("Виберіть діапазон: ")
+        print("1) 1-10")
+        print("2) 1-50")
+        print("3) 1-100")
+        choise = input ("Ваш вибір (1/2/3): ")
+        if choise == "1":
+            range_start, range_end = 1, 10
+        elif choise == "2":
+            range_start, range_end = 1, 50
+        elif choise == "3":
+            range_start, range_end = 1, 100
+        else:
+            print("Некоректний вибір! Спробуйте знову.\n")
+            continue
+        return range_start, range_end
+
 
 if __name__ == "__main__":
     word = "Developer"
@@ -149,3 +165,4 @@ if __name__ == "__main__":
             ask_user_character(word, rez_list)
 
     print(f"\nGongratulations: you guessed the Word ")
+ 
