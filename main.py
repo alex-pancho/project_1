@@ -130,12 +130,18 @@ def ask_user_character(hidden_word):
 
 def ask_user_word(word):
     user_input = ""
+    ukr_alphabet = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЬЮЯ"
     while len(user_input) == 0:
         user_input = input("Ведіть вашу версію слова: ")
 
         if len(user_input) == len(word):
             for i in user_input:
-                if not (ord(i.upper()) >= ord("А") and ord(i.upper()) <= ord("Я")):
+            #     ch1 = i.upper()
+            #     kod1 = ord(i.upper())
+            #     kod2 = ord("А")
+            #     kod3 = ord("Я")
+            #     if not (ord(i.upper()) >= ord("А") and ord(i.upper()) <= ord("Я")):
+                if i.upper() not in ukr_alphabet:
                     print("Спробуй знову, тільки букви від 'А' до 'Я'")
                     user_input = ""
                     break
@@ -181,8 +187,8 @@ def start_game_guess_word():
         
         tips_list = word_quiz_dict[category_name][word]
 
-        print(f"Категорія: {category_name}, слово: {word}")
-        print("Підказки:", tips_list) 
+        # print(f"Категорія: {category_name}, слово: {word}")
+        # print("Підказки:", tips_list) 
 
         tip_count = 0
         word = word.upper()
@@ -202,17 +208,27 @@ def start_game_guess_word():
             found_list = check_user_input(word, user_input)
             if len(found_list) == 0:
                 print("Нажаль Ви помилились")
-                user_input = input("\nХочете взяти підказку (1-Так/2-Ні): ")
-                if user_input.upper() == "1":
-                    tip_count +=1
-            elif len(found_list) < len(word):
-                print(f"\nВітаю: Ви вгадали букву ")
+                if tip_count < len(tips_list):
+                    user_input = input("\nХочете взяти підказку (1-Так/2-Ні): ")
+                    if user_input.upper() == "1":
+                        tip_count +=1
+                else:
+                    print("Ви використали усі підказки")
+                    user_input = input("\nВи використали усі підказки. Здаєтеся(1-Так/2-Ні): ")
+                    if user_input.upper() == "1":
+                        break
+            else:
                 for i in found_list:
                     hidden_word[i] = word[i]
-            else:
-                break
+                if len(found_list) < len(word):
+                    print(f"\nВітаю: Ви вгадали букву ")
+                else:
+                    break
 
-        print(f"\nВітаю: Ви вгадали слово ")
+        if "*" in hidden_word:
+            print(f"\nНажаль у Вас не вийшло. Загадане слово: Ви вгадали слово {word}")
+        else:
+            print(f"\nВітаю: Ви вгадали слово ")
     
         user_input = game_menu()
         match user_input:
